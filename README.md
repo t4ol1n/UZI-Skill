@@ -1,3 +1,17 @@
+<a id="workbuddy"></a>
+
+# UZI-Skill 已上架 WorkBuddy
+
+**欢迎大家在 WorkBuddy 中使用 UZI-Skill！** 融合 66 位评委方法资料与 9 大投资流派，保留量化初筛、强调角色研判，支持股票研究、全球同行比较、候选筛选及带头像图表的 HTML 报告。
+
+使用微信扫描下方小程序码，查看技能详情。点击图片可查看原图。
+
+<p align="center">
+  <a href="docs/screenshots/workbuddy-skill-share.png"><img src="docs/screenshots/workbuddy-skill-share.png" width="400" alt="UZI-Skill 已上架 WorkBuddy，微信扫码查看技能详情" /></a>
+</p>
+
+---
+
 # 主动基金 / 基金经理？请看 [基佬skills](https://github.com/wbh604/jilao-skills)
 
 **UZI-Skill 负责个股深度分析；基佬skills 负责主动基金和基金经理行为鉴定。**  
@@ -19,17 +33,27 @@
 [![Methods](https://img.shields.io/badge/Institutional%20Methods-22-red)]()
 [![Self-Review](https://img.shields.io/badge/Self--Review-13%20checks-blueviolet)](skills/deep-analysis/scripts/lib/self_review.py)
 
-A 股 / 港股 / 美股 · 个股深度分析引擎 · **66 位评审团 × 9 大流派 × 22 维数据 × 22 种机构方法** · **main 更新至 2026-10-18**：缺失值证据门控 + 基金持仓时效修复 · manifest 版本 **v3.9.4** · 完整演进见 [更新日志](#-更新日志)
+A 股 / 港股 / 美股 · 个股深度分析引擎 · **66 位评审团 × 9 大流派 × 22 维数据 × 22 种机构方法** · **main 维护更新 2026-11-24**：修复异常 K 线污染缓存、技术指标和报告的问题 · manifest 版本 **v3.9.4** · 完整演进见 [更新日志](#-更新日志)
 
-[安装](#安装) · [用法](#用法) · [三档深度](#-三档思考深度v2103-新增) · [Hermes 🆕](INSTALL-HERMES.md) · [评审团](#-66-位评审团) · [Serenity 🆕](#-i-组--serenity--ai-卡位瓶颈猎手) · [机构方法](#-22-种机构级方法) · [自查 gate](#-机械级自查-gatev29-起) · [报告截图](#-报告长什么样) · [FAQ](#-faq) · [入群交流测试](#-测试交流群) · [Contributors](CONTRIBUTORS.md)
+[安装](#安装) · [用法](#用法) · [三档深度](#-三档思考深度v2103-新增) · [Hermes 🆕](INSTALL-HERMES.md) · [评审团](#-66-位评审团) · [Serenity 🆕](#-i-组--serenity--ai-卡位瓶颈猎手) · [机构方法](#-22-种机构级方法) · [自查 gate](#-机械级自查-gatev29-起) · [报告截图](#-报告长什么样) · [FAQ](#-faq) · [QQ 交流群](#qq-group) · [Contributors](CONTRIBUTORS.md)
 
-**中文** | [English](README_EN.md)
+**中文** | [English](README_EN.md) | [日本語](README_JA.md)
 
 </div>
 
 ---
 
-## main 维护更新（2026-10-18）
+## main 维护更新（2026-11-18）
+
+采纳 PR #129 的 legacy 超时隔离、护城河空值修复，以及 PR #123 的系统浏览器复用，并补齐增量保存、期货采集依赖与 macOS 浏览器路径校验。护城河证据不足时不再生成默认 Porter 评分；BCG 缺少输入时显示未评估。全量离线测试 **1027 项通过**，manifest 保持 `v3.9.4`。
+
+后续维护已加入[新浪资金流观察](docs/capital-flow-sources.md)和[日文 README](README_JA.md)：新浪数据单列展示，不替代东财评分。全量离线测试 **1047 项通过**。
+
+## main 维护更新（2026-11-05）
+
+新增 [行业资金流轮动](docs/industry-rotation.md)：从用户本地 CSV 导入中信40行业主动买卖额，生成 W=20–24 排名、周频模型目标与 HTML 报告。仅提供算法和数据契约，不依赖特定数据商；真实输入、排名、报告和截图全部留在本地，不上传仓库。申万30代理观察与正式数据隔离，不改变既有个股和日筛逻辑。
+
+### 前次维护（2026-10-18）
 
 已整合社区 PR #114–#117、#119–#122，并修复估值分位解析和 macOS 会话 Hook。
 重点包括：按深度控制采集与基金扫描预算、公告公司归属核验、龙虎榜数据缺口分类、评委弃权与复核后重算、多市场评委页面导出。
@@ -65,7 +89,10 @@ A 股 / 港股 / 美股 · 个股深度分析引擎 · **66 位评审团 × 9 �
 /stock-deep-analyzer:dcf 600519                ← DCF 估值专项
 ```
 
-> 💡 **main 最新维护：2026-10-18 · manifest 版本 v3.9.4** · 最近维护更新尚未单独升级版本号，完整演进见 [更新日志](#-更新日志)：
+> 💡 **main 最新维护：2026-11-24 · manifest 版本 v3.9.4** · 最近维护更新尚未单独升级版本号，完整演进见 [更新日志](#-更新日志)：
+> - **K 线数据质量**：读写行情缓存均校验四价，无效记录不进入指标或图表；主源无有效记录时继续尝试备用源。
+> - **采集与报告稳定性**：legacy 超时任务可终止，采集中途保留缓存；竞争分析不使用无证据的占位分；Playwright 可复用系统浏览器。
+> - **行业资金流轮动**：独立 `rotate.py`，中信40正式排名 + 可选申万30临时观察，W=20–24 / 周频 Top 5 / HTML；用户自备本地 CSV，真实数据与结果不上传，不包含自动交易。
 > - **证据与数据完整性**：缺失值不伪装成 `0/False`、无证据规则弃权；基金持仓按实际返回报告期比较，报告显示时效与覆盖。离线回归 **948 passed、1 skipped**，不代表收益或胜率验证。
 > - **66 位评审团 · 9 大流派**（v3.7 新增 a16z Andreessen / Naval / 黄仁勋 / 马斯克 / 高瓴张磊 / Burry / Chanos 等 13 位 + 独立 I 组 Serenity AI 卡位猎手）· 242 条量化规则
 > - **Serenity 严谨化**（v3.8）：8 罚分因子 + 3 级证据阶梯（"有定点量产"≈90 分 vs "仅题材"≈60 分）+ 供应链 8 层分层
@@ -80,15 +107,19 @@ A 股 / 港股 / 美股 · 个股深度分析引擎 · **66 位评审团 × 9 �
 ---
 
 
-## 💬 没有群！虽然我也不知道为什么交流群也没涉及什么东西会被封号。。。
+<a id="qq-group"></a>
 
-我再说明一下，没有群，也不拉群。
+## QQ 交流群
+
+**uziskill交流群 · QQ 群号：1126403930**
+
+使用 QQ 搜索群号 **1126403930**，或扫描下方二维码加入。
 
 <p align="center">
-  <img src="docs/screenshots/8501bb4280cc56c809c0a19619e49c82.jpg" width="300" alt="拉群会被封，有想法的直接加我吧，只针对插件本身或者其他有趣的项目和量化，不聊个股" />
+  <img src="docs/screenshots/qq-group-1126403930.png" width="300" alt="uziskill QQ 交流群二维码，群号 1126403930" />
 </p>
 
-> 添加人过多，请备注好事宜，我才知道出什么问题了。。
+> 仅交流插件使用、问题反馈、量化研究及其他有趣的项目，不聊个股。
 
 ---
 
@@ -254,6 +285,14 @@ python run.py 601238.SH --from-modeling            # 采集后建模崩溃 · �
 python screen.py --mode noon --markets A,H --top 10 --no-browser
 python run.py --screen daily --mode close --snapshot-only --no-browser
 ```
+
+### 行业资金流轮动
+
+```bash
+python3 rotate.py --input-csv /path/to/citic_industry_fund_flow.csv --as-of 2026-11-04
+```
+
+提供基础与近似综合五因子的 W=20–24 排名、前日名次变化、共同入选行业，以及已完成周形成的 Top 5 等权模型目标。输出的 HTML、JSON、CSV 仅保存在本地，不上传 GitHub、Release 或技能包。可用 `--proxy-json` 导入符合契约的申万30代理观察；价格/成交额代理不能冒充主动买卖额。缺少合规输入时不计算、不编造排名。完整字段、口径与限制见 [轮动工具说明](docs/industry-rotation.md)。
 
 ### A+港股每日观察榜
 
@@ -869,6 +908,10 @@ python run.py <ticker> --no-resume
 
 | 版本 | 日期 | 主要变化 |
 |---|---|---|
+| **main 维护** | **2026-11-24** | **K 线异常值与旧缓存修复**：行情缓存读写统一校验，过滤不完整或非有限的四价，主源无有效记录时继续备用源。缺失成交量不按零计，异常技术维度快照不再续用；无需手动删除缓存。 |
+| **main 维护** | **2026-11-18** | **新浪资金观察与日文文档**：东财资金流缺失时单列新浪历史大单数据，不作为评分输入；纠正近 5 日窗口、缺值处理与失败说明。新增与主线对齐的[日文 README](README_JA.md)。[数据源复核](docs/capital-flow-sources.md) |
+| **main 维护** | **2026-11-18** | **采集超时、竞争分析与浏览器兼容**：legacy Wave 2/3 可终止，保留增量缓存与原材料依赖；无有效证据时不输出默认竞争评分；Playwright 可复用系统 Chrome/Edge。离线测试 **1027 项通过**。[审核记录](docs/maintenance-2026-11-18.md) |
+| **main 维护** | **2026-11-05** | **行业资金流轮动**：独立 `rotate.py --input-csv`，不绑定数据商；中信40因子、W=20–24、周频模型目标，代理观察隔离。真实输入与衍生结果仅限本地，新增 Git 忽略和索引数据检查；仓库只保留算法、文档和合成测试。[工具与方法](docs/industry-rotation.md) |
 | **main 维护** | **2026-10-18** | **缺失值证据门控 + 基金持仓时效修复**：保留真实零值和亏损，未知字段、失败数据及恒真占位规则不计票；风格识别复用统一特征。持仓按实际返回季度筛选、排序和去重，缓存区分报告期，过期或异常样本降级，HTML 展示样本期与覆盖。补修行业占位符、负营收 CAGR、基金代码空格、百分号权重及市场后缀。新增 56 项回归，全量 **948 passed、1 skipped**；[提交 b49bccd](https://github.com/wbh604/UZI-Skill/commit/b49bccdd84c385a491a2001d2297ad256b10b0d7) · [修复说明](docs/maintenance-2026-10-17.md) |
 | **main 维护** | **2026-10-16** | **社区修复整合**：整合 PR #114–#117、#119–#122，修复估值分位解析、macOS Hook、扫描预算、档位缓存、公告归属、龙虎榜证据和评委弃权/重算；补充多市场评委页面核验。全量 **892 passed、1 skipped**；[提交 2c5505d](https://github.com/wbh604/UZI-Skill/commit/2c5505d9d30363379ce708f85cac93f86b2788cf) · [维护记录](docs/maintenance-2026-10-16.md) |
 | **v3.9.4** | 2026-08-08 | **前端显示修复 + 美化（kimi-k3）** · ① None 泄漏清零：政策面（方向/补贴/监管/反垄断）与资金面"主力资金 20日"在数据源返回 null 时曾直接显示 `None`，现统一兜底为 "—"/"数据暂缺"。② 移动端图表裁切：sparkline SVG 固定 220px 宽度撑破容器（LBO 的 EBITDA 路径/债务偿还、维度卡迷你图），改为 `width:100%` 自适应 + 移动端单列堆叠；敏感性表/机构建模表移动端横向可滚动。③ 治理面措辞："关联交易/违规"此前仅因搜过查询词就显示"未发现"（`qualitative_search` 存的是搜索词非结果），改为中性"暂无公开违规记录"。④ 抄作业卡片"时间框架/仓位风格/翻盘条件"标签与正文粘连，改为标签不换行+留白+正文右对齐。⑤ 美化：维度卡顶部常驻分级色条（高绿/中金/低红）+ hover 高亮、全局平滑锚点滚动、文本选择色、`:focus-visible` 聚焦环、细滚动条、section/卡片进入视口轻浮现（尊重 `prefers-reduced-motion`）、TOC 锚点 `scroll-margin` 防遮挡。⑥ 版本对齐：3 个子 skill（investor-panel/lhb-analyzer/trap-detector）原停在 3.9.2 与主 manifest 不一致，全部统一 bump 到 3.9.4。全量 685 passed |
